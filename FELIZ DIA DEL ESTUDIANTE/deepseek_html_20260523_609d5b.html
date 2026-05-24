@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>📖 Libro - Día del Estudiante | Para una Chica Especial</title>
+  <!-- Fuentes elegantes y modernas -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (íconos + librería) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 10% 30%, #ffe6d5, #ffd9b5);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+      cursor: default;
+    }
+
+    /* contenedor libro */
+    .library-wrapper {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .book-card {
+      background: #fffaf0;
+      border-radius: 48px 28px 48px 28px;
+      box-shadow: 0 40px 55px -20px rgba(0, 0, 0, 0.4), inset 0 1px 4px rgba(255, 255, 200, 0.8);
+      overflow: hidden;
+    }
+
+    /* header decorativo */
+    .book-header {
+      background: #f7e3cc;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 3px solid #ffcd94;
+    }
+
+    .book-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #b45a2b;
+      text-align: center;
+    }
+
+    /* área de páginas (vertical) */
+    .pages-container {
+      min-height: 550px;
+      background: #fffef7;
+      padding: 2rem;
+    }
+
+    /* cada página individual (una debajo de otra) */
+    .page-item {
+      background: #fffffffa;
+      border-radius: 36px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+      padding: 2rem 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #fff0e0;
+      transition: all 0.2s;
+    }
+
+    .page-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .page-item h2 {
+      font-family: 'Caveat', cursive;
+      font-size: 2.3rem;
+      color: #c1652c;
+      border-left: 7px solid #ffbb77;
+      padding-left: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-item h2 i {
+      font-size: 2rem;
+      color: #f3aa60;
+    }
+
+    .page-content {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: #4c351e;
+    }
+
+    /* caja de imágenes personalizables */
+    .image-gallery {
+      background: #fff3e6;
+      border-radius: 28px;
+      padding: 1rem;
+      margin: 1.2rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      border: 1px dashed #f1c38b;
+    }
+
+    .custom-img {
+      max-width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .custom-img:hover {
+      transform: scale(1.02);
+    }
+
+    .img-placeholder {
+      background: #f8e5d4;
+      border-radius: 20px;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.8rem;
+      color: #a56836;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quote-bubble {
+      background: #fef1e2;
+      border-radius: 36px 16px 36px 16px;
+      padding: 1rem 1.3rem;
+      margin: 1rem 0;
+      font-style: italic;
+      font-weight: 500;
+      color: #9b5b31;
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      border-left: 4px solid #f5b064;
+    }
+
+    footer {
+      background: #f7e3cc;
+      text-align: center;
+      padding: 0.8rem;
+      font-size: 0.8rem;
+      color: #b26935;
+      font-weight: 500;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(15px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .page-item {
+      animation: fadeSlide 0.3s ease-out;
+    }
+  </style>
+</head>
+<body>
+<div class="library-wrapper">
+  <div class="book-card">
+    <div class="book-header">
+      <span class="book-title"><i class="fas fa-graduation-cap"></i> La mejor estudiante</span>
+    </div>
+    <div class="pages-container" id="pagesContainer">
+      <div id="pagesList">
+        <!-- las páginas se generarán con JS -->
+      </div>
+    </div>
+    <footer>✨ <i class="fas fa-heart" style="color:#f09d5c;"></i> ✨</footer>
+  </div>
+</div>
+
+<script>
+  // ----------------------------------------------
+  //  DATOS DEL LIBRO: Contenido + config de imágenes
+  // ----------------------------------------------
+  
+  const IMAGES_BASE_PATH = "./IMAG/";   // <--- CAMBIA A LA RUTA DE TU CARPETA DE IMÁGENES
+  
+  // Definición de páginas (fácil edición)
+  const pages = [
+    {
+      title: "🌸 ¡Feliz Día del Estudiante!",
+      text: `Feliz dia luci, un poco tarde pero es mejor que nunca, puede que no quieras esto pero queria dartelo, es dedicado para la mejor estudiante del mundo.`,
+      images: ["1.jpg", "2.jpg"],
+      quote: "“eres la niña mas inteligente del mundo mundial muldialisisimo, eres capaz con todo tipo de problemas.”"
+    },
+    {
+      title: "📚 Tu esencia",
+      text: `Admiro la manera en que le pones ganas a tu estudio, de mayor quiero ser como tu.`,
+      images: ["9.jpg", "20.jpg"],
+      quote: "“Eres una gran estudiante, aparte de ser la mas hermosa sin duda alguna, se lo mucho que te esfuerzas y preocupas por tus calificaciones, eso me encanta.”"
+    },
+    {
+      title: "⭐ Eres brillante",
+      text: `Recordas ese examen que parecía imposible y lo superaste dandole en la chucha. Asi como ese examen lo hiciste con cada materia que te preocupaba.`,
+      images: ["3.jpg", "4.jpg"],
+      quote: "“Te vi como te esforzaste con todo, eso me enorgullese de ti y se que podras con todo lo que sigue y cada acierto sera una estrella en tu corona.”"
+    },
+    {
+      title: "🎨 Logros",
+      text: `Hasta ahora has logrado todo, das lo mejor de ti en cada tarea, trabajo, exposicion y asi seguiras dando lo mejor cada dia.`,
+      images: ["11.jpg", "12.jpg"],
+      quote: "Eres muy lista, podras con todas tu tareas eso lo se, me ganas tu en conocimiemto yo con trabajo y me se la tabla del 1, eres muy lista."
+    },
+    {
+      title: "💪 Sueño",
+      text: `Tienes un sueño, un camino que recorrer, me dijiste que querias ser enfermera, si es lo que quieres nada te tiene que detener, dices que falta mucho pero tegno que decirtelo, lo que elijas será increíble porque lo harás con pasión. Nunca dudes de tu capacidad para aprender, pase lo que pase podras cumplirlo.`,
+      images: ["5.jpg", "6.jpg"],
+      quote: "La estudiante que eres hoy, mañana será la lideresa de lo que te propogas, eres capaz de todo lo que te propongas."
+    },
+    {
+      title: "🎓 Carta para ti (Gracias por ser única)",
+      text: `Eres la mejor, nunca dudes de las capasidades que tienes, saca puro 10, eres capaz de ser la mejor, eso lo se muy bien. Nunca pierdas esa chispa de quien eres. Este Día del Estudiante es solo un pretexto para recordarte lo valiosa que eres. Sigue escribiendo tu camino y tu historia. ¡Te amo muchísimo! 💖`,
+      images: ["7.jpg", "16.jpg"],
+      quote: "Tu esfuerzo que estas dando hoy se te sera recompensado, quizas no pronto pero lo sera, cuidate mucho mi corazon, eres la mas inteligente, eres fantastica."
+    }
+  ];
+
+  // Helper para construir cada página con imágenes
+  function buildImageSection(imagesArray) {
+    if (!imagesArray || imagesArray.length === 0) {
+      return `<div class="img-placeholder"><i class="fas fa-images"></i> Agrega imágenes en la carpeta "${IMAGES_BASE_PATH}"</div>`;
+    }
+    let imagesHtml = `<div class="image-gallery">`;
+    for (let imgName of imagesArray) {
+      const cleanName = imgName.trim();
+      const fullPath = IMAGES_BASE_PATH + cleanName;
+      imagesHtml += `
+        <div style="display: inline-block; text-align: center;">
+          <img class="custom-img" src="${fullPath}" alt="imagen estudiante" 
+               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'img-placeholder\'><i class=\'fas fa-image-slash\'></i> ${cleanName}</div>';">
+        </div>
+      `;
+    }
+    imagesHtml += `</div>`;
+    return imagesHtml;
+  }
+
+  // Generar HTML de todas las páginas (vertical)
+  function generatePagesHTML() {
+    let html = '';
+    for (let i = 0; i < pages.length; i++) {
+      const p = pages[i];
+      const imagesHtml = buildImageSection(p.images);
+      const quoteHtml = p.quote ? `<div class="quote-bubble"><i class="fas fa-quote-left"></i> ${p.quote}</div>` : '';
+      html += `
+        <div class="page-item" data-index="${i}" id="page-${i}">
+          <h2><i class="fas fa-star-of-life"></i> ${p.title}</h2>
+          <div class="page-content">
+            <p>${p.text}</p>
+            ${imagesHtml}
+            ${quoteHtml}
+            <div style="margin-top: 18px; font-size:0.9rem; color:#aa7246;"><i class="fas fa-pencil-alt"></i> Con cariño carlitos</div>
+          </div>
+        </div>
+      `;
+    }
+    return html;
+  }
+
+  // Inicializar
+  function init() {
+    const pagesList = document.getElementById('pagesList');
+    if (!pagesList) return;
+    pagesList.innerHTML = generatePagesHTML();
+  }
+  
+  document.addEventListener('DOMContentLoaded', init);
+  
+  console.log("%c📖✨ Modo libro vertical - Sin botones ni contador. Todas las páginas visibles. ✨📖", "color: #c96f32; font-size: 14px; font-weight: bold;");
+</script>
+</body>
+</html>
